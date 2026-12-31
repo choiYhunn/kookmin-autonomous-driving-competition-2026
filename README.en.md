@@ -1,6 +1,8 @@
-# 2026 Kookmin Autonomous Driving Competition — Mission Supervisor Reconstruction
+# Technical record — 2026 Kookmin Autonomous Driving Competition — Mission Supervisor Reconstruction
 
-[한국어](README.md) | [English](README.en.md)
+The concise, updated project overview is available in [README.md](README.md). This document retains detailed implementation, reproduction and attribution notes.
+
+[Overview](README.md) · [한국어](README.ko.md)
 
 > A hardware-independent reconstruction of mission-supervision concepts observed in the SKKU EMP team's preliminary autonomous-driving work. It does not contain the submitted ROS2 source or team calibration values.
 
@@ -24,34 +26,11 @@ The inspected local team material describes an ROS2/Unity driving pipeline that 
 
 ## 2. System Architecture
 
-```mermaid
-flowchart LR
-    C["Camera"] --> P["Perception snapshot"]
-    L["LiDAR"] --> P
-    I["IMU"] --> P
-    P --> M["Mission supervisor"]
-    M --> D["Debounce · timeout · Fail-Safe"]
-    D --> A["Ackermann steering / speed"]
-    A --> V["ROS2 / Unity vehicle"]
-    M --> G["Mission state and diagnostics"]
-```
+See the [engineering illustration and overview](README.md).
 
 ### Reconstructed state machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> WAIT_GREEN
-    WAIT_GREEN --> CONE: green confirmed N frames
-    CONE --> LANE: cone section clear N frames
-    LANE --> FINISHED: finish confirmed
-    WAIT_GREEN --> WAIT_GREEN: unstable green ignored
-    CONE --> CONE: invalid cone path → slow straight
-    LANE --> LANE: lane lost → slow straight
-    state Emergency {
-        [*] --> STOP
-        STOP --> RELEASE: obstacle clear N frames
-    }
-```
+See the [engineering illustration and overview](README.md).
 
 ## 3. Mission Supervisor Behavior
 
